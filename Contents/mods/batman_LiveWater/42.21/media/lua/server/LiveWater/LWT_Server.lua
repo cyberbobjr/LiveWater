@@ -314,11 +314,13 @@ LiveWater.Events.on("waterDelivered", onWaterDelivered)
 LiveWater.Events.on("waterDrawn", onWaterDrawn)
 LiveWater.Events.on("networkChanged", onNetworkChanged)
 LiveWater.Events.on("valveChanged", onValveChanged)
-Events.OnElectricityChanged.Add(onElectricityChanged)
 Events.OnObjectAdded.Add(onObjectAdded)
 Events.OnObjectAboutToBeRemoved.Add(onObjectAboutToBeRemoved)
 Events.LoadChunk.Add(onLoadChunk)
 Events.OnClientCommand.Add(onClientCommand)
 Events.EveryTenMinutes.Add(onTenMinutes)
+-- OnElectricityChanged exists from PZ 42.22 only; on 42.21 each clock step reads the power again
+-- (Clock:checkPower), a change is then seen within 10 minutes of game time.
+if Events.OnElectricityChanged then Events.OnElectricityChanged.Add(onElectricityChanged) end
 
 return LiveWater

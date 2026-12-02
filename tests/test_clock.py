@@ -78,6 +78,22 @@ class Wiring(unittest.TestCase):
         lua.execute('fire("OnInitGlobalModData", true) fire("EveryTenMinutes")')
         self.assertTrue(lua.eval("LiveWater.Server.clock ~= nil"))
 
+    def test_game_without_the_electricity_event_still_wires_the_server(self):
+        # PZ 42.21 has no OnElectricityChanged (added in 42.22): the server must still hear players,
+        # placed parts and the clock; the power is then read again at each clock step
+        lua = new_lua("shared/LiveWater/LWT_API.lua", "shared/LiveWater/Parts/LWT_PartPipe.lua")
+        lua.execute(GAME)
+        lua.execute("""
+        local auto = getmetatable(Events).__index
+        setmetatable(Events, { __index = function(t, k)
+            if k == "OnElectricityChanged" then return nil end
+            return auto(t, k)
+        end })
+        """)
+        lua.execute('require("LiveWater/LWT_Server")')
+        for name in ("OnObjectAdded", "OnObjectAboutToBeRemoved", "LoadChunk", "OnClientCommand", "EveryTenMinutes"):
+            self.assertEqual(lua.eval("#Events.%s.handlers" % name), 1, name)
+
 
 if __name__ == "__main__":
     unittest.main()

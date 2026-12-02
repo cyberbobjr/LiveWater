@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6 — 2026-12-02
+
+- **Game version 42.21:** LiveWater did nothing on 42.21: the pump, valves, filters and the network view did not react, placed pipes did not join or turn, and no water ran. It stopped while starting, on a game event that only exists from 42.22. It now starts on 42.21 too; there, a generator switched on or off is noticed within 10 minutes of game time. Player report: "When I press to turn the pump off or on, there's no reaction".
+
 ## 1.0.5 — 2026-11-27
 
 - **Viewpoint 3D models:** the 3D models of the pump, pipes, valves, inlets and sprinklers now show in Project Viewpoint without any setup. Until now they stayed flat pictures unless the mod was enabled from the main menu and the **LiveWater** pack switched on by hand in Viewpoint; with the mod enabled only in a save or on a server, the pack was not even listed.
